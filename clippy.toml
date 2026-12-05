@@ -1,0 +1,5 @@
+disallowed-methods = [
+    { path = "std::time::SystemTime::now", reason = "read time through the clock seam (Rust ADR 0004)" },
+    { path = "std::time::Instant::now", reason = "read time through the clock seam (Rust ADR 0004)" },
+    { path = "std::thread::spawn", reason = "start work through the scheduler seam (Rust ADR 0004)" },
+]

@@ -7,3 +7,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+
+[workspace.lints.clippy]
+disallowed_methods = "deny"
+iter_over_hash_type = "deny"
