@@ -8,6 +8,7 @@ Each record explains one decision that is expensive to change later: the context
 | [0002](0002-record-format-typed-rows-generic-runtime.md) | Typed rows, on a runtime that is generic over the payload |
 | [0003](0003-user-code-delivery-job-binary.md) | The job binary: the user's program is also the worker |
 | [0004](0004-determinism-seams-traits-and-lints.md) | Determinism seams are our own traits, and clippy enforces them |
+| [0005](0005-failure-model-scope-and-labels.md) | Every failure says where it happened, who fixes it, and whether to retry |
 
 ## How citations work
 

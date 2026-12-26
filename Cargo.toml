@@ -11,3 +11,4 @@ publish = false
 [workspace.lints.clippy]
 disallowed_methods = "deny"
 iter_over_hash_type = "deny"
+unwrap_used = "deny"

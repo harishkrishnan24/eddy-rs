@@ -46,6 +46,7 @@ Each milestone ends with a working engine.
 | [0002](docs/adr/0002-record-format-typed-rows-generic-runtime.md) | Typed rows on a runtime that is generic over the payload, chosen by measurement |
 | [0003](docs/adr/0003-user-code-delivery-job-binary.md) | The job binary: the user's program is also the worker |
 | [0004](docs/adr/0004-determinism-seams-traits-and-lints.md) | Determinism seams as our own traits, enforced by clippy |
+| [0005](docs/adr/0005-failure-model-scope-and-labels.md) | Failures have a scope and two labels: who fixes it, and whether to retry |
 
 ## Building
 
@@ -57,13 +58,13 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-Engine code may not read the clock, start threads, or loop over a `HashMap` directly. Clippy fails the build if it does (see [ADR 0004](docs/adr/0004-determinism-seams-traits-and-lints.md)).
+Engine code may not read the clock, start threads, or loop over a `HashMap` directly. Clippy fails the build if it does (see [ADR 0004](docs/adr/0004-determinism-seams-traits-and-lints.md)). It also may not call `.unwrap()` outside tests (see [ADR 0005](docs/adr/0005-failure-model-scope-and-labels.md)).
 
 ## Layout
 
 ```
 Cargo.toml            workspace, shared lints
-clippy.toml           banned calls (determinism guard)
+clippy.toml           banned calls and lint settings
 rust-toolchain.toml   pinned compiler
 crates/eddy-core/     the engine core
 docs/adr/             architecture decision records
