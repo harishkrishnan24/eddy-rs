@@ -1,4 +1,4 @@
-//! eddy-core: the engine core.
+//! eddy-core: the types and traits that every eddy crate shares.
 
 #[cfg(test)]
 mod tests {

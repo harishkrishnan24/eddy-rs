@@ -47,6 +47,7 @@ Each milestone ends with a working engine.
 | [0003](docs/adr/0003-user-code-delivery-job-binary.md) | The job binary: the user's program is also the worker |
 | [0004](docs/adr/0004-determinism-seams-traits-and-lints.md) | Determinism seams as our own traits, enforced by clippy |
 | [0005](docs/adr/0005-failure-model-scope-and-labels.md) | Failures have a scope and two labels: who fixes it, and whether to retry |
+| [0006](docs/adr/0006-crate-layout-few-crates-one-direction.md) | A few crates with dependencies in one direction, guarded by a test |
 
 ## Building
 
@@ -66,7 +67,7 @@ Engine code may not read the clock, start threads, or loop over a `HashMap` dire
 Cargo.toml            workspace, shared lints
 clippy.toml           banned calls and lint settings
 rust-toolchain.toml   pinned compiler
-crates/eddy-core/     the engine core
+crates/eddy-core/     what every eddy crate shares, and the workspace rules test
 docs/adr/             architecture decision records
 ```
 
