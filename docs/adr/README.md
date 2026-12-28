@@ -10,6 +10,7 @@ Each record explains one decision that is expensive to change later: the context
 | [0004](0004-determinism-seams-traits-and-lints.md) | Determinism seams are our own traits, and clippy enforces them |
 | [0005](0005-failure-model-scope-and-labels.md) | Every failure says where it happened, who fixes it, and whether to retry |
 | [0006](0006-crate-layout-few-crates-one-direction.md) | A few crates, dependencies in one direction, and a test that guards them |
+| [0007](0007-datastream-borrows-its-environment.md) | A stream borrows its environment, and `build` rejects a stream that nobody reads |
 
 ## How citations work
 

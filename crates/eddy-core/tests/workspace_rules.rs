@@ -2,7 +2,7 @@ use std::fs;
 use std::path::Path;
 
 /// Each eddy crate, and the eddy crates it may use.
-const ALLOWED: &[(&str, &[&str])] = &[("eddy-core", &[])];
+const ALLOWED: &[(&str, &[&str])] = &[("eddy", &["eddy-core"]), ("eddy-core", &[])];
 
 fn crate_manifests() -> Vec<toml::Table> {
     let crates_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");

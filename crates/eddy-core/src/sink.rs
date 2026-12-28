@@ -1,0 +1,1 @@
+pub trait Sink<T> {}

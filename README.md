@@ -48,6 +48,7 @@ Each milestone ends with a working engine.
 | [0004](docs/adr/0004-determinism-seams-traits-and-lints.md) | Determinism seams as our own traits, enforced by clippy |
 | [0005](docs/adr/0005-failure-model-scope-and-labels.md) | Failures have a scope and two labels: who fixes it, and whether to retry |
 | [0006](docs/adr/0006-crate-layout-few-crates-one-direction.md) | A few crates with dependencies in one direction, guarded by a test |
+| [0007](docs/adr/0007-datastream-borrows-its-environment.md) | A stream borrows its environment, and a stream that nobody reads is an error |
 
 ## Building
 
@@ -67,6 +68,7 @@ Engine code may not read the clock, start threads, or loop over a `HashMap` dire
 Cargo.toml            workspace, shared lints
 clippy.toml           banned calls and lint settings
 rust-toolchain.toml   pinned compiler
+crates/eddy/          the API that a user program imports to describe a job
 crates/eddy-core/     what every eddy crate shares, and the workspace rules test
 docs/adr/             architecture decision records
 ```

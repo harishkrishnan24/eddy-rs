@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/eddy-core"]
+members = ["crates/eddy", "crates/eddy-core"]
 
 [workspace.package]
 version = "0.1.0"
